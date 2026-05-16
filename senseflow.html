@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FocusFlow — Rebuild Your Attention Span</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#07111f;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --primary:#4cc9f0;
+      --secondary:#7b2cbf;
+      --bg:#07111f;
+      --card:#0f1b2d;
+      --muted:#94a3b8;
+      --success:#22c55e;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:24px 8%;
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(7,17,31,0.85);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+
+    .logo{
+      font-size:1.7rem;
+      font-weight:800;
+      color:var(--primary);
+    }
+
+    nav{
+      display:flex;
+      gap:30px;
+    }
+
+    nav a{
+      color:#cbd5e1;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:white;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      padding:80px 8%;
+      gap:60px;
+    }
+
+    .hero-text h1{
+      font-size:4.5rem;
+      line-height:1;
+      margin-bottom:24px;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,var(--primary),#90e0ef);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-text p{
+      color:var(--muted);
+      font-size:1.15rem;
+      line-height:1.8;
+      margin-bottom:40px;
+      max-width:650px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:1rem;
+    }
+
+    .primary-btn{
+      background:var(--primary);
+      color:#07111f;
+      padding:16px 28px;
+      border-radius:14px;
+      font-weight:700;
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 15px 35px rgba(76,201,240,0.35);
+    }
+
+    .secondary-btn{
+      background:rgba(255,255,255,0.06);
+      color:white;
+      padding:16px 28px;
+      border-radius:14px;
+    }
+
+    .secondary-btn:hover{
+      background:rgba(255,255,255,0.12);
+    }
+
+    .focus-card{
+      background:linear-gradient(
+        145deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+      );
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:28px;
+      padding:40px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .focus-card h3{
+      color:#cbd5e1;
+      margin-bottom:16px;
+    }
+
+    .timer{
+      text-align:center;
+      font-size:5rem;
+      font-weight:800;
+      margin:30px 0;
+      color:var(--primary);
+    }
+
+    .progress-container{
+      height:14px;
+      width:100%;
+      background:rgba(255,255,255,0.08);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:30px;
+    }
+
+    .progress{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,var(--primary),var(--success));
+      transition:width 1s linear;
+    }
+
+    .stats{
+      padding:20px 8% 80px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .stat{
+      background:var(--card);
+      border-radius:24px;
+      padding:34px;
+      border:1px solid rgba(255,255,255,0.05);
+      text-align:center;
+    }
+
+    .stat h2{
+      color:var(--primary);
+      font-size:3rem;
+      margin-bottom:10px;
+    }
+
+    .stat p{
+      color:var(--muted);
+    }
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      font-size:3rem;
+      margin-bottom:20px;
+    }
+
+    .section-sub{
+      color:var(--muted);
+      max-width:700px;
+      line-height:1.7;
+      margin-bottom:50px;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:24px;
+    }
+
+    .feature{
+      background:var(--card);
+      padding:32px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,0.05);
+      transition:0.3s;
+    }
+
+    .feature:hover{
+      transform:translateY(-8px);
+      border-color:var(--primary);
+    }
+
+    .feature h4{
+      font-size:1.2rem;
+      margin-bottom:16px;
+    }
+
+    .feature p{
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .quote{
+      margin-top:80px;
+      padding:60px;
+      background:linear-gradient(
+        145deg,
+        rgba(123,44,191,0.15),
+        rgba(76,201,240,0.08)
+      );
+      border-radius:30px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .quote h2{
+      font-size:2.5rem;
+      line-height:1.4;
+      margin-bottom:20px;
+    }
+
+    .quote p{
+      color:var(--muted);
+    }
+
+    footer{
+      padding:50px;
+      text-align:center;
+      color:#64748b;
+      border-top:1px solid rgba(255,255,255,0.06);
+      margin-top:80px;
+    }
+
+    @media(max-width:1000px){
+
+      .hero{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:3.2rem;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .timer{
+        font-size:4rem;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">FocusFlow</div>
+
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#stats">Progress</a>
+      <a href="#mission">Mission</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>
+        Rebuild Your
+        <span class="gradient">Attention Span</span>
+      </h1>
+
+      <p>
+        Modern apps are engineered to destroy focus.
+        FocusFlow helps people train deep concentration,
+        reduce dopamine overload, and regain control
+        of their minds through intentional focus systems.
+      </p>
+
+      <div class="buttons">
+        <button class="primary-btn" onclick="startTimer()">
+          Start Focus Session
+        </button>
+
+        <button class="secondary-btn" onclick="resetTimer()">
+          Reset Timer
+        </button>
+      </div>
+    </div>
+
+    <div class="focus-card">
+
+      <h3>Deep Focus Session</h3>
+
+      <div class="timer" id="timer">
+        25:00
+      </div>
+
+      <div class="progress-container">
+        <div class="progress" id="progress"></div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="stats" id="stats">
+
+    <div class="stat">
+      <h2 id="sessions">0</h2>
+      <p>Focus Sessions</p>
+    </div>
+
+    <div class="stat">
+      <h2 id="hours">0</h2>
+      <p>Hours Focused</p>
+    </div>
+
+    <div class="stat">
+      <h2 id="streak">1</h2>
+      <p>Day Streak</p>
+    </div>
+
+  </section>
+
+  <section class="section" id="features">
+
+    <h2 class="section-title">
+      Built For Human Focus
+    </h2>
+
+    <p class="section-sub">
+      FocusFlow combines behavioral psychology,
+      dopamine management, and deep work systems
+      into a clean experience designed to improve
+      real-world attention spans.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        <h4>Deep Work Sessions</h4>
+        <p>
+          Train your brain to sustain concentration
+          longer through structured focus intervals.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h4>Distraction Blocking</h4>
+        <p>
+          Detect compulsive tab-switching and reduce
+          impulsive app usage patterns.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h4>Dopamine Recovery</h4>
+        <p>
+          Rebuild healthy stimulation levels by reducing
+          algorithm-driven overload.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h4>Attention Analytics</h4>
+        <p>
+          Track focus consistency, attention growth,
+          and deep work performance over time.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h4>Focus Music</h4>
+        <p>
+          Use ambient soundscapes and low-distraction
+          audio environments for cognitive flow.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h4>Habit Reinforcement</h4>
+        <p>
+          Build sustainable concentration habits through
+          streaks, routines, and progressive training.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="quote" id="mission">
+      <h2>
+        “The ability to focus will become one of the most valuable skills of the next decade.”
+      </h2>
+
+      <p>
+        FocusFlow exists to help people reclaim that skill.
+      </p>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 FocusFlow — Designed to help humans focus again.
+  </footer>
+
+  <script>
+
+    let totalTime = 25 * 60;
+    let timeLeft = totalTime;
+    let timerRunning = false;
+    let timer;
+
+    let completedSessions = 0;
+    let focusedHours = 0;
+    let streak = 1;
+
+    function updateTimerDisplay(){
+
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+
+      document.getElementById("timer").innerText =
+        `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+      const progress =
+        ((totalTime - timeLeft) / totalTime) * 100;
+
+      document.getElementById("progress").style.width =
+        `${progress}%`;
+    }
+
+    function startTimer(){
+
+      if(timerRunning) return;
+
+      timerRunning = true;
+
+      timer = setInterval(() => {
+
+        if(timeLeft > 0){
+
+          timeLeft--;
+          updateTimerDisplay();
+
+        } else {
+
+          clearInterval(timer);
+          timerRunning = false;
+
+          completedSessions++;
+          focusedHours += 0.42;
+
+          document.getElementById("sessions").innerText =
+            completedSessions;
+
+          document.getElementById("hours").innerText =
+            focusedHours.toFixed(1);
+
+          document.getElementById("streak").innerText =
+            streak;
+
+          alert(
+            "Focus session complete. Your attention span is improving."
+          );
+
+        }
+
+      },1000);
+
+    }
+
+    function resetTimer(){
+
+      clearInterval(timer);
+
+      timerRunning = false;
+
+      timeLeft = totalTime;
+
+      updateTimerDisplay();
+
+    }
+
+    updateTimerDisplay();
+
+  </script>
+
+</body>
+</html>
